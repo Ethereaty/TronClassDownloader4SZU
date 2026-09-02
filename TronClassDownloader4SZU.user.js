@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         深圳大学荔园畅课课件下载助手
 // @namespace    https://github.com/Ethereaty/TronClassDownloader4SZU
-// @version      2.1.1
+// @version      2.1.2
 // @description  下载当前预览 PDF，或从畅课/TronClass 首页和课程页读取课程附件并选择性下载；优先下载教师允许的原文件，失败时退回预览 PDF，不读取或保存账号密码。
 // @author       SZU community contributors
 // @license      MIT
@@ -14,6 +14,7 @@
 // @match        https://lms.szu.edu.cn/note-bene/pdf-viewer*
 // @run-at       document-idle
 // @grant        GM_download
+// @grant        GM_openInTab
 // @connect      media2.szu.edu.cn
 // @noframes
 // ==/UserScript==
@@ -187,6 +188,19 @@
   }
 
   function triggerBrowserDownload(url) {
+    if (typeof GM_openInTab === 'function') {
+      try {
+        GM_openInTab(url, {
+          active: false,
+          insert: true,
+          setParent: true,
+        });
+        return { popupFallback: false };
+      } catch {
+        // 极旧版本的脚本管理器可能不支持对象参数；最后再退回普通网页链接。
+      }
+    }
+
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -195,13 +209,13 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
+    return { popupFallback: true };
   }
 
   function privilegedDownload(url, name) {
     return new Promise((resolve, reject) => {
       if (typeof GM_download !== 'function') {
-        triggerBrowserDownload(url);
-        resolve({ fallback: true });
+        resolve({ fallback: true, ...triggerBrowserDownload(url) });
         return;
       }
 
@@ -209,12 +223,12 @@
         url,
         name: sanitizeFileName(name),
         saveAs: false,
-        onload: () => resolve({ fallback: false }),
+        conflictAction: 'uniquify',
+        onload: () => resolve({ fallback: false, popupFallback: false }),
         onerror: (error) => {
           const reason = String(error?.error || '');
           if (reason === 'not_whitelisted') {
-            triggerBrowserDownload(url);
-            resolve({ fallback: true });
+            resolve({ fallback: true, ...triggerBrowserDownload(url) });
             return;
           }
           reject(new Error(reason || '浏览器下载失败'));
@@ -591,8 +605,8 @@
 
   async function downloadFile(file) {
     const descriptor = await resolveDownload(file);
-    await privilegedDownload(descriptor.url, descriptor.name);
-    return descriptor;
+    const result = await privilegedDownload(descriptor.url, descriptor.name);
+    return { ...descriptor, ...result };
   }
 
   async function downloadOneWithStatus(file) {
@@ -603,7 +617,12 @@
 
     try {
       const descriptor = await downloadFile(file);
-      showStatus(`已开始下载${descriptor.kind}：${descriptor.name}`);
+      if (descriptor.fallback) {
+        const warning = descriptor.popupFallback ? '；若地址栏显示拦截，请允许本站弹出窗口' : '';
+        showStatus(`已交给 Edge 下载${descriptor.kind}：${descriptor.name}${warning}`);
+      } else {
+        showStatus(`已完成下载${descriptor.kind}：${descriptor.name}`);
+      }
     } catch (error) {
       showStatus(`${file.name}：${error.message || '下载失败'}`, true);
     } finally {
@@ -622,6 +641,8 @@
     let succeeded = 0;
     let originals = 0;
     let pdfs = 0;
+    let browserFallbacks = 0;
+    let popupFallbacks = 0;
     const failed = [];
 
     for (let index = 0; index < selectedFiles.length; index += 1) {
@@ -632,6 +653,8 @@
         succeeded += 1;
         if (descriptor.kind === '原文件') originals += 1;
         else pdfs += 1;
+        if (descriptor.fallback) browserFallbacks += 1;
+        if (descriptor.popupFallback) popupFallbacks += 1;
       } catch (error) {
         failed.push(`${file.name}（${error.message || '失败'}）`);
       }
@@ -640,7 +663,14 @@
     state.downloading = false;
     renderFileList();
 
-    if (failed.length) {
+    if (browserFallbacks) {
+      const failureText = failed.length ? `；失败：${failed.join('、')}` : '';
+      const permissionText = popupFallbacks ? '；若地址栏显示拦截，请允许本站弹出窗口后重试' : '';
+      showStatus(
+        `已处理 ${succeeded}/${selectedFiles.length}：原文件 ${originals} 个，PDF ${pdfs} 个；其中 ${browserFallbacks} 个已交给 Edge 下载${permissionText}${failureText}`,
+        failed.length > 0 || popupFallbacks > 0,
+      );
+    } else if (failed.length) {
       showStatus(`完成 ${succeeded}/${selectedFiles.length}；失败：${failed.join('、')}`, true);
     } else {
       showStatus(`已完成 ${succeeded} 个文件：原文件 ${originals} 个，PDF ${pdfs} 个。`);

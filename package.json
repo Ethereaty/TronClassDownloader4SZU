@@ -1,6 +1,6 @@
 {
   "name": "tronclass-downloader-4-szu",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "private": true,
   "description": "深圳大学荔园畅课课件下载 Tampermonkey 用户脚本",
   "scripts": {

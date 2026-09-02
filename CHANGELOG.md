@@ -2,6 +2,13 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [2.1.2] - 2026-09-02
+
+### Fixed
+
+- 批量下载遇到 Tampermonkey 扩展名白名单限制时，改由扩展打开下载地址，避免 Edge 将后续文件当作网页弹窗拦截。
+- 浏览器接管的下载不再误报为“已完成”，会明确显示为“已交给 Edge 下载”。
+
 ## [2.1.1] - 2026-09-02
 
 ### Added
