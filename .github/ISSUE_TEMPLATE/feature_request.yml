@@ -1,0 +1,25 @@
+name: 功能建议
+description: 建议一个与合规下载有关的新功能
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景
+      description: 目前遇到了什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 项目边界
+      options:
+        - label: 该建议不涉及保存账号密码、自动登录或绕过课程访问权限。
+          required: true
