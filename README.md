@@ -89,12 +89,7 @@
 
 ## 贡献
 
-欢迎提交 Issue 和 Pull Request。开始修改前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。安全或隐私问题请按 [SECURITY.md](./SECURITY.md) 私下报告。
-
-## 致谢
-
-- [BobLiu0518/TronClass-Resource-Download](https://github.com/BobLiu0518/TronClass-Resource-Download)：提供了畅课预览文件下载接口方面的早期公开探索。
-- 深圳大学现有开源项目及使用反馈，为项目命名、说明结构和兼容性测试提供了参考。
+本项目由 Ethereaty 与 ChatGPT 协作完成。欢迎提交 Issue 和 Pull Request。开始修改前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。安全或隐私问题请按 [SECURITY.md](./SECURITY.md) 私下报告。
 
 ## 许可证
 
