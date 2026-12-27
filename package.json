@@ -2,7 +2,7 @@
   "name": "tronclass-downloader-4-szu",
   "version": "2.1.2",
   "private": true,
-  "description": "深圳大学荔园畅课课件下载 Tampermonkey 用户脚本",
+  "description": "Tampermonkey userscript for authorized TronClass course attachments at Shenzhen University",
   "scripts": {
     "check": "node --check TronClassDownloader4SZU.user.js && node scripts/check-userscript.mjs",
     "test": "npm run check"

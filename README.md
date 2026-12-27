@@ -1,96 +1,38 @@
 # TronClassDownloader4SZU
 
-深圳大学荔园畅课课件下载助手。它是一个运行在浏览器中的 Tampermonkey 用户脚本，可以读取当前账号有权访问的课程附件，并进行单个或选择性批量下载。
+A Tampermonkey userscript for saving course attachments from [Shenzhen University’s TronClass site](https://lms.szu.edu.cn/). Choose a single attachment or select several files from a course. The script uses the browser session you already have open.
 
-> 本项目不保存账号、密码或 Cookie，不自动登录，也不尝试访问当前账号无权查看的课程。请仅下载和使用你有权保存的教学资料。
+Only save files you are allowed to keep. Follow the instructor’s sharing terms and the university’s rules. Do not redistribute copyrighted course materials.
 
-## 功能特点
+## Install
 
-- 在荔园畅课首页或课程页读取课程列表和课件附件。
-- 教师允许下载时，优先保存 PPTX、DOCX、PDF 等原文件。
-- 原文件接口不可用时，可退回平台提供的预览 PDF。
-- 支持单个下载、全选和选择性批量下载。
-- 已打开 PDF 预览时，可以下载当前预览文件。
-- 只使用浏览器现有登录状态，不收集或上传个人信息。
+1. Install [Tampermonkey](https://www.tampermonkey.net/) in Edge or Chrome. Enable user scripts if your browser asks.
+2. Open the [userscript](https://raw.githubusercontent.com/Ethereaty/TronClassDownloader4SZU/main/TronClassDownloader4SZU.user.js) and review its permissions before selecting **Install**. If the installer does not open, copy the entire [source file](TronClassDownloader4SZU.user.js) into a new Tampermonkey script and save it.
+3. Sign in to TronClass as usual and refresh the course page. The update URL points to the same file on this repository’s main branch.
 
-## 安装使用说明
+## Save course files
 
-### 前提条件
+The in-page controls use the language of the campus service. The steps below identify the controls by position and function.
 
-1. 使用 Edge 或 Chrome 浏览器。
-2. 安装 [Tampermonkey](https://www.tampermonkey.net/)。
-3. 按浏览器要求开启 Tampermonkey 的“允许用户脚本”权限。
-4. 已正常登录[深圳大学荔园畅课](https://lms.szu.edu.cn/)。
+1. From the dashboard or a course page, open the book button in the lower right.
+2. Choose a course from the list. Use the button beside it to load the available files.
+3. Use the button at the end of a row for a single file, or tick several rows and use the download button beside the selection count. The checkbox above the list selects all rows.
+4. Check the browser’s download history. Files handed to the browser may still require confirmation.
 
-### 安装步骤
+An original file such as a PPTX or DOCX is requested only when the platform reports `allow_download: true` and provides a valid file identifier. If an original is unavailable, the script can offer the platform’s PDF preview where permitted. The separate button on an open PDF preview saves only the preview.
 
-1. 点击 **[一键安装脚本](https://raw.githubusercontent.com/Ethereaty/TronClassDownloader4SZU/main/TronClassDownloader4SZU.user.js)**。
-2. Tampermonkey 弹出安装页面后，点击“安装”。
-3. 回到荔园畅课并刷新页面。
+## Troubleshooting
 
-脚本安装后会通过 GitHub 上的同一文件检查更新。也可以打开仓库中的 [`TronClassDownloader4SZU.user.js`](./TronClassDownloader4SZU.user.js)，点击文件页面右上角的 **Raw** 进行安装。
+**The saved file is a PDF.** Check whether the row offered an original file. If TronClass did not supply an original download URL, the available copy may be a PDF.
 
-如果浏览器没有自动打开安装页面，也可以在 Tampermonkey 中选择“添加新脚本”，将脚本文件的全部内容粘贴进去并保存。
+**The panel is missing.** Check that Tampermonkey and this script are enabled. Refresh a supported course, dashboard or preview page on `lms.szu.edu.cn`.
 
-## 使用流程
+**Only the first file appeared.** Update the script, refresh the page and check the browser’s downloads and site-specific download prompts. An extension handoff does not guarantee a completed transfer.
 
-### 下载课程附件
+The original checks covered Edge with Tampermonkey. Chrome is expected to work. Firefox and Safari have not been verified. Changes to the campus platform can affect the script.
 
-1. 打开荔园畅课首页或任意课程页面。
-2. 点击网页右下角的 **“📚 课程文件”**。
-3. 选择课程，然后点击 **“读取文件”**。
-4. 文件右侧显示 **“原文件”** 时，可直接下载平台允许保存的原附件。
-5. 也可以勾选多个文件，点击 **“下载选中”** 批量处理。
-6. Edge 询问“打开 / 另存为 / 保存”时，选择 **“保存”**。
+## Privacy and maintenance
 
-### 下载当前预览 PDF
+The script does not store passwords or cookies or sign users in automatically. It uses the current session to request course lists, activities and attachments. Keep private course data out of public issues.
 
-打开畅课中的 PDF 预览后，点击右下角的 **“下载当前 PDF”**。这个按钮只保存预览 PDF；如果需要 PPTX 等原文件，请从“课程文件”面板进入。
-
-## 工作原理
-
-脚本在荔园畅课页面内调用平台现有接口，依次读取：
-
-1. 当前账号的课程列表；
-2. 课程活动与课件附件；
-3. 附件的下载权限和原文件标识；
-4. 教师允许下载时的平台原文件地址；
-5. 必要时的平台预览 PDF 地址。
-
-所有请求都在 `lms.szu.edu.cn` 页面中发起，并沿用浏览器当前会话。脚本不会读取或持久化登录凭据。
-
-## 权限与使用边界
-
-- 原文件下载仅在平台返回 `allow_download: true` 时启用。
-- 脚本不会破解账号、绕过登录或访问未选修课程。
-- 预览文件是否允许保存和传播，仍应遵守课程要求、学校规定与著作权规则。
-- 请勿将下载到的受版权保护课程资料再次公开上传。
-
-## 兼容性
-
-- Edge + Tampermonkey：已验证。
-- Chrome + Tampermonkey：预计可用，欢迎反馈。
-- Firefox / Safari：尚未验证。
-- 平台接口调整后可能需要更新脚本。
-
-## 常见问题
-
-### 文件名是 PPTX，下载后却是 PDF
-
-先确认文件右侧按钮是否显示 **“原文件”**。如果显示“PDF”，说明平台没有向当前账号返回可用原文件地址；如果按钮仍是旧版的“下载”，请更新脚本并刷新页面。
-
-### 页面没有出现下载按钮
-
-确认脚本已启用、页面地址属于 `lms.szu.edu.cn`，然后刷新畅课页面。仍无法解决时，请提交 Issue，并提供浏览器版本、脚本版本、页面类型和错误提示；不要附带账号、Cookie、临时下载链接或完整课程名单。
-
-### 全选后只下载了第一个文件
-
-请先更新到最新版脚本并刷新畅课页面。旧版在 Tampermonkey 无法直接保存某些扩展名时，会把后续文件作为网页弹窗打开，因而可能被 Edge 拦截；新版改由 Tampermonkey 扩展打开下载地址。若 Edge 仍在地址栏显示下载拦截提示，请为 `lms.szu.edu.cn` 允许多个自动下载后重试。
-
-## 贡献
-
-本项目由 Ethereaty 与 ChatGPT 协作完成。欢迎提交 Issue 和 Pull Request。开始修改前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。安全或隐私问题请按 [SECURITY.md](./SECURITY.md) 私下报告。
-
-## 许可证
-
-本项目采用 [MIT License](./LICENSE)。
+Ethereaty developed the script with ChatGPT assistance. See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), [change log](CHANGELOG.md) and [MIT license](LICENSE).

@@ -1,14 +1,14 @@
-## 改动说明
+## Change
 
-请简要说明问题与解决方案。
+What problem does this solve, and how?
 
-## 验证
+## Checks
 
-- [ ] 已运行 `npm test`
-- [ ] 已在荔园畅课页面手动验证相关流程
-- [ ] 未加入账号密码保存、自动登录或权限绕过逻辑
-- [ ] 已更新版本号和 `CHANGELOG.md`（如适用）
+- [ ] I ran `npm test`.
+- [ ] I checked the affected workflow on an authorized course page, or explained why this does not apply.
+- [ ] This change preserves login and course access restrictions.
+- [ ] I updated the version and change log if needed.
 
-## 隐私检查
+## Privacy
 
-- [ ] 提交内容不含账号、Cookie、学号、课程名单、临时下载链接或受版权保护的课件
+- [ ] The submission contains no credentials, cookies, student IDs, course lists, temporary download links or protected attachments.

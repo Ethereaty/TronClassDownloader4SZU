@@ -1,26 +1,18 @@
 # Changelog
 
-本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
+This project follows [Semantic Versioning](https://semver.org/).
 
-## [2.1.2] - 2026-09-02
+## 2.1.2 · 2026-09-02
 
-### Fixed
+- Fixed a batch download issue in Edge. When Tampermonkey cannot save a given file extension directly, the extension now opens the download instead of relying on a page popup.
+- The progress message distinguishes files handed to Edge from completed downloads.
 
-- 批量下载遇到 Tampermonkey 扩展名白名单限制时，改由扩展打开下载地址，避免 Edge 将后续文件当作网页弹窗拦截。
-- 浏览器接管的下载不再误报为“已完成”，会明确显示为“已交给 Edge 下载”。
+## 2.1.1 · 2026-09-02
 
-## [2.1.1] - 2026-09-02
+First public version.
 
-### Added
-
-- 首个公开版本。
-- 读取荔园畅课课程与课件附件。
-- 教师允许时优先下载原文件。
-- 原文件不可用时退回预览 PDF。
-- 单个、全选和选择性批量下载。
-- 处理 Tampermonkey 跨域白名单错误，并交由浏览器完成下载。
-
-### Security
-
-- 不保存账号、密码或 Cookie。
-- 原文件下载遵循平台返回的 `allow_download` 状态。
+- Listed courses and attachments on Shenzhen University’s TronClass site.
+- Used original files when the instructor permitted downloads and offered PDF previews when originals were unavailable.
+- Supported single files, selected files and whole lists.
+- Handed unsupported transfers to the browser.
+- Checked the platform’s `allow_download` flag for originals and used the existing login session without saving credentials or cookies.

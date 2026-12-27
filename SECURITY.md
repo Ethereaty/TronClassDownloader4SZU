@@ -1,13 +1,7 @@
-# Security Policy
+# Security policy
 
-## 支持版本
+Only the latest release is maintained.
 
-当前仅维护最新发布版本。
+For security or privacy issues, use **Report a vulnerability** in the repository’s Security tab when available. Include the affected version, likely impact, minimal reproduction steps and any suggested fix.
 
-## 报告安全问题
-
-请不要在公开 Issue 中粘贴账号、密码、Cookie、访问令牌、临时下载链接或其他个人信息。
-
-发现安全或隐私问题时，请通过 GitHub Security Advisories 的 **Report a vulnerability** 私下报告。报告中请包含影响范围、复现步骤和建议修复方式，并对所有敏感信息进行脱敏。
-
-本项目不会要求用户提供深圳大学账号密码。
+Remove credentials, cookies, tokens, student IDs, temporary download URLs, course details and personal information. Never publish them in an issue. The maintainers will not ask for your university password.

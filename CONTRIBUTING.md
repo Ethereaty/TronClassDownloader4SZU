@@ -1,30 +1,17 @@
-# 贡献指南
+# Contributing
 
-感谢你帮助改进 TronClassDownloader4SZU。
+## Report a problem
 
-## 提交 Issue
+Search existing issues first. Include the browser version, Tampermonkey version, script version, page type, steps to reproduce, expected behavior and actual behavior. Remove sensitive information from error messages and screenshots.
 
-请先搜索是否已有相同问题，并尽量提供：
+Do not share account details, passwords, cookies, student IDs, course lists, temporary download links or protected course materials. For private reports, see the [security policy](SECURITY.md).
 
-- 浏览器及版本；
-- Tampermonkey 和脚本版本；
-- 所在页面类型（首页、课程页或 PDF 预览页）；
-- 预期行为、实际行为与可复现步骤；
-- 已脱敏的错误提示。
+## Submit a change
 
-请勿提交账号、密码、Cookie、学号、完整课程名单、临时下载地址或受版权保护的课件。
+1. Fork the repository and branch from `main`.
+2. Keep unrelated formatting out of the change.
+3. Update the script version and [change log](CHANGELOG.md) for a software release.
+4. Run `npm test` locally. Check the relevant workflow with your own authorized material.
+5. Open a pull request describing the problem, solution and checks.
 
-## 提交代码
-
-1. Fork 本仓库并从 `main` 创建分支。
-2. 保持改动范围清晰，避免混入无关格式化。
-3. 修改脚本版本号并更新 `CHANGELOG.md`。
-4. 本地运行 `npm test`。
-5. 提交 Pull Request，说明问题、方案和验证结果。
-
-## 代码原则
-
-- 不加入账号密码保存、自动登录或权限绕过功能。
-- 不扩大脚本到无关域名。
-- 优先使用平台正式返回的数据与权限状态。
-- 新增网络请求时说明用途，并避免上传用户数据。
+Keep the domain scope narrow. Respect the permissions returned by the platform. Explain new network requests. Do not add credential storage, automatic login, access-control bypasses or transfers of user data to other services.
